@@ -2,6 +2,8 @@
    white cards for content, sans display font, white pill buttons.
    Colour tokens checked for 4.5:1 text contrast on their backgrounds. */
 :root {
+  --page: 1600px; --gutter: clamp(1.25rem, 3vw, 2.5rem); /* content width and side padding */
+  --edge: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); /* left/right edge of .wrap content */
   color-scheme: light;
   --blue: #1D4ED8;          /* primary: buttons, accents (6.7:1 with white) */
   --blue-dark: #1E3A8A;
@@ -38,7 +40,7 @@ svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-wi
 main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible on the blue sky */
 .enquiry :focus-visible { outline-color: var(--blue); }  /* the enquiry bar is white */
 
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; position: relative; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); position: relative; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem 1rem; z-index: 100; }
 .show-sm { display: none; }
@@ -91,7 +93,7 @@ main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible 
 .globe-stage { position: relative; width: 100%; max-width: 760px; margin: 0.5rem auto 0; }
 .globe-stage[hidden] { display: none; }
 @media (min-width: 961px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 1rem; padding-inline: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem));  /* lines up with the header */ text-align: left; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 1rem; padding-inline: var(--edge);  /* lines up with the header */ text-align: left; }
   .hero-inner { align-items: flex-start; padding: 0; margin: 0; }
   .hero .lead { margin: 0; }
   .hero .cta-row, .hero .trust { justify-content: flex-start; }

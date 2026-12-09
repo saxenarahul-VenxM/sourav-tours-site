@@ -101,7 +101,7 @@
   /* Big car name sits bottom-right on the photo; the rest of the text stays on the left */
   .carscroll .cs-text { position: static; }
   .cs-text > :not(.cs-name):not(.idea-tag) { position: relative; z-index: 1; }
-  .carscroll .cs-name { position: absolute; z-index: 1; right: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)); bottom: 6rem;
+  .carscroll .cs-name { position: absolute; z-index: 1; right: var(--edge); bottom: 6rem;
                         margin: 0; max-width: 55vw; text-align: right; }
   .carscroll #idea-12 { top: 5.5rem !important; }
   .carscroll .cs-stage::after { background: linear-gradient(90deg, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.6) 32%, rgba(2, 6, 23, 0) 62%),
@@ -109,7 +109,7 @@
 }
 .carscroll { position: relative; --v: #F97316; }
 .cs-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 30rem); align-items: center;
-            padding: 72px max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)) 0; color: #fff; overflow: hidden; }
+            padding: 72px var(--edge) 0; color: #fff; overflow: hidden; }
 /* The photo fills the whole screen; a dark fade on the left keeps the text readable */
 .cs-stage { position: absolute; inset: 0; z-index: 0; background: #0A1638; }
 .cs-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -133,7 +133,7 @@
 .cs-list button:hover { color: #fff; }
 .cs-list button[aria-current="true"] { color: #fff; border-left-color: #F97316; }
 .cs-note { margin: 1rem 0 0; font-size: 0.8125rem; color: #CBD5E1; }
-.cs-bar { position: absolute; z-index: 1; left: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)); right: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)); bottom: 1.25rem;
+.cs-bar { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: 1.25rem;
           height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
 .cs-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--v); }
 @media (max-width: 960px) {
