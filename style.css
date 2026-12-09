@@ -1,4 +1,4 @@
-/* Travel theme: blue sky with drifting white streaks on every section, India Gate hero,
+/* Travel theme: blue sky with drifting white streaks on every section, a globe hero turning to India,
    white cards for content, sans display font, white pill buttons.
    Colour tokens checked for 4.5:1 text contrast on their backgrounds. */
 :root {
@@ -81,23 +81,59 @@ main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible 
 .pill-outline-white:hover { background: rgba(255, 255, 255, 0.12); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
-/* ---------- Hero: blue sky, drifting cloud streaks, India Gate among trees ---------- */
-/* The hero fills one screen: text on top, the India Gate stage takes whatever height is left
-   (so the gate grows on tall screens), then the services band. It is a minimum, not a fixed
-   height: on a short screen the hero grows instead of pushing the band under the enquiry bar. */
-.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(100svh, 1000px); padding-top: 5.75rem; color: #fff; text-align: center; }
-/* Sky is darkest behind the text: white text there keeps 4.5:1 contrast */
-.hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, #1E40AF 0%, #2563EB 40%, #60A5FA 72%, #BFDBFE 100%); }
-.streaks { position: absolute; top: 0; left: 0; width: 200%; height: 100%; animation: drift 60s linear infinite; }  /* two tiles wide */
-.streaks path { fill: none; stroke: #fff; stroke-linecap: butt; }  /* round caps would show a blob where tiles meet */
-@keyframes drift { to { transform: translateX(-50%); } }  /* one tile, then it restarts seamlessly */
-.hero-inner { flex: none; display: flex; flex-direction: column; align-items: center; }
-.hero-stage { flex: 1; position: relative; min-height: 200px; margin-top: 0.5rem; }
-.hero-stage .trees { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 1600 / 260; }  /* drawn behind the gate */
-.hero-stage .gate { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-height: 560px; aspect-ratio: 1; transform: translateX(-50%); filter: drop-shadow(0 12px 24px rgba(15, 40, 100, 0.35)); }
-.hero-band { height: calc(1.5rem + 40px); background: #1F5A3D; }  /* ground; the enquiry bar covers its lower 40px */
+/* ---------- Hero: night-blue space, text beside a globe that turns to India ---------- */
+/* Fills one screen. The bottom padding leaves room for the enquiry bar, which overlaps it by 40px.
+   Stacked (text, then globe) below 961px; side by side above. */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: min(100svh, 1000px);
+        padding: 5.75rem 0 calc(1.5rem + 40px); color: #fff; text-align: center;
+        background: radial-gradient(1000px 800px at 70% 60%, #142C6B 0%, #0A1638 50%, #050B1F 100%); }
+.hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; }  /* above the globe, which draws past its own box */
+.globe-stage { position: relative; width: 100%; max-width: 760px; margin: 0.5rem auto 0; }
+.globe-stage[hidden] { display: none; }
+@media (min-width: 961px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 1rem; padding-inline: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem));  /* lines up with the header */ text-align: left; }
+  .hero-inner { align-items: flex-start; padding: 0; margin: 0; }
+  .hero .lead { margin: 0; }
+  .hero .cta-row, .hero .trust { justify-content: flex-start; }
+  .globe-stage { max-width: none; margin: 0; }
+}
+#globe { display: block; width: 100%; height: auto; max-height: calc(100svh - 12rem); overflow: visible; cursor: grab; touch-action: pan-y; }
+#globe.dragging { cursor: grabbing; }
+#globe .stars { fill: #fff; }
+#globe .atmo { fill: none; stroke: #60A5FA; stroke-opacity: 0.35; stroke-width: 18; filter: url(#globe-blur); }
+#globe .ocean { fill: url(#globe-ocean-fill); }
+#globe .graticule { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 0.8; }
+#globe .land { fill: rgba(191, 219, 254, 0.16); stroke: rgba(255, 255, 255, 0.22); stroke-width: 0.6; }
+#globe .india { fill: url(#globe-india-fill); stroke: #FFF4E5; stroke-width: 1.4; filter: url(#globe-glow); cursor: crosshair; }
+#globe .shade { fill: url(#globe-shade-fill); pointer-events: none; }
+#globe .route { fill: none; stroke: rgba(11, 27, 63, 0.55); stroke-width: 1.8; stroke-dasharray: 5 6; animation: route-flow 1.2s linear infinite; pointer-events: none; }
+#globe .route.new { stroke: #C2410C; }
+@keyframes route-flow { to { stroke-dashoffset: -22; } }
+#globe .end { fill: #C2410C; stroke: #fff; stroke-width: 1.5; }
+#globe .delhi-ring { fill: none; stroke: #C2410C; stroke-width: 2.5; animation: ripple 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ripple { from { transform: scale(0.5); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
+#globe .delhi-dot { fill: #C2410C; stroke: #fff; stroke-width: 3; }
+#globe .delhi-label { font: 700 15px Inter, sans-serif; fill: var(--ink); paint-order: stroke; stroke: #FFF4E5; stroke-width: 4px; }
+#globe .car { cursor: pointer; outline: none; }
+#globe .car .body { stroke: rgba(11, 27, 63, 0.6); stroke-width: 1; }
+#globe .halo { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; transition: opacity 0.2s; }
+#globe .car:hover .halo, #globe .car:focus-visible .halo { opacity: 1; }
+#globe .car.leaving { transition: opacity 0.6s; opacity: 0; }
+.globe-tip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, calc(-100% - 16px)); background: #fff; color: var(--ink);
+             border-radius: 12px; padding: 0.5rem 0.75rem; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); font-size: 0.8125rem; white-space: nowrap; text-align: left; }
+.globe-tip[hidden] { display: none; }
+.globe-tip strong { display: block; font-size: 0.9375rem; }
+.globe-tip span { color: #C2410C; font-weight: 700; }
+.globe-zoom { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.4rem; z-index: 4; }
+.globe-zoom button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(11, 27, 63, 0.65); color: #fff;
+                     font: 600 1.35rem/1 Inter, sans-serif; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(6px); }
+.globe-zoom button:hover { background: rgba(30, 58, 138, 0.9); }
+.globe-zoom button:focus-visible { outline: 3px solid #FDBA74; outline-offset: 2px; }
+.globe-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.globe-hint { margin: 0.25rem auto 0; max-width: 34rem; text-align: center; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.8); }
+@media (prefers-reduced-motion: reduce) { #globe .route, #globe .delhi-ring { animation: none; } }
 .hero h1 { color: #fff; font-size: clamp(2.25rem, 5.4vw, 4.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.875rem; }
-.hero h1 em { color: #fff; font-style: normal; }
+.hero h1 em { color: #FDBA74; font-style: normal; }
 .hero .lead { font-size: 1.0625rem; color: #fff; max-width: 40rem; margin: 0 auto; text-shadow: 0 1px 14px rgba(10, 30, 80, 0.45); }
 .hero .cta-row { justify-content: center; margin-top: 1.5rem; }
 .pill-light { background: #fff; color: var(--blue-dark); box-shadow: 0 10px 30px rgba(15, 32, 80, 0.2); }
@@ -125,7 +161,6 @@ main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible 
 @media (max-width: 960px) {
   .hero { padding-top: 5.75rem; }
   .hero .lead { font-size: 1rem; }
-  .hero-stage { min-height: 220px; }
   .enquiry { grid-template-columns: 1fr 1fr; border-radius: var(--radius-lg); padding: 0.75rem; }
   .field { border-right: 0; }
   .enquiry-go { grid-column: 1 / -1; justify-content: center; }
@@ -133,7 +168,7 @@ main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible 
 @media (max-width: 560px) { .enquiry { grid-template-columns: 1fr; } }
 
 /* ---------- Sky behind every section below the hero ----------
-   A fixed, screen-sized layer: the same blue and white streaks as the hero, sliding left forever.
+   A fixed, screen-sized layer: blue with white streaks, sliding left forever.
    It is only one screen big, so the endless slide stays cheap. Sky is kept dark enough that
    white text on it has at least 4.5:1 contrast. */
 .sky-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(180deg, #1D4ED8, #1E40AF 55%, #1E3A8A); }
@@ -284,3 +319,59 @@ tbody tr:hover { background: var(--bg-soft); }
 .chat-close:hover { background: rgba(255, 255, 255, 0.16); }
 .chat-panel iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 @media (max-width: 560px) { .chat-panel { inset: 0; width: 100%; height: 100%; border-radius: 0; border: 0; } }
+
+/* ---------- Redesign touches ---------- */
+/* Warm "sunrise" button for the main action; dark text keeps over 9:1 contrast */
+.pill-accent { background: #FDBA74; color: var(--ink); box-shadow: 0 10px 30px rgba(194, 65, 12, 0.35); }
+.pill-accent:hover { background: #FED7AA; }
+
+/* Trust badges under the hero buttons */
+.trust { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.trust li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.375rem 0.875rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; background: rgba(15, 32, 80, 0.28); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(6px); }
+.trust svg { width: 1em; height: 1em; color: #FDBA74; }
+
+/* Service cards: one colour each, lift on hover */
+.card { position: relative; overflow: hidden; transition: transform 250ms ease, box-shadow 250ms ease; }
+.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c, var(--blue)); }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.card .card-icon { background: var(--c-soft, var(--blue-soft)); color: var(--c, var(--blue)); }
+.c-green { --c: #047857; --c-soft: #ECFDF5; }
+.c-orange { --c: #C2410C; --c-soft: #FFF7ED; }
+.c-violet { --c: #6D28D9; --c-soft: #F5F3FF; }
+
+/* Fare estimator */
+.estimator { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 1.5rem; align-items: center; margin-top: 2rem; padding: 1.5rem; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+.estimator[hidden] { display: none; }
+.est-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.est-fields label { display: flex; flex-direction: column; gap: 0.375rem; color: var(--ink); font-weight: 600; font-size: 0.875rem; }
+.est-fields select, .est-fields input { min-height: 48px; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-weight: 400; color: var(--text); background: var(--bg-soft); }
+.est-fields :focus-visible { outline-color: var(--blue); }
+.est-result { display: flex; flex-direction: column; padding: 0.75rem 1.25rem; border-left: 1px solid var(--line); }
+.est-label { color: var(--muted); font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.est-result output { font-family: var(--display); font-size: 2.25rem; font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.est-result small { color: var(--muted); font-size: 0.8125rem; }
+.estimator .pill:focus-visible { outline-color: var(--blue); }
+@media (max-width: 900px) {
+  .estimator { grid-template-columns: 1fr; }
+  .est-result { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; }
+}
+@media (max-width: 480px) { .est-fields { grid-template-columns: 1fr; } }
+
+/* 20/20/60 payment bar */
+.paybar { display: flex; gap: 4px; margin-top: 2rem; height: 48px; padding: 4px; background: #fff; border-radius: 999px; box-shadow: var(--shadow); }
+.paybar span:first-child { border-radius: 999px 0 0 999px; }
+.paybar span:last-child { border-radius: 0 999px 999px 0; }
+.paybar span { display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 0.875rem; }
+.paybar span:nth-child(1) { background: #C2410C; }
+.paybar span:nth-child(2) { background: #1D4ED8; }
+.paybar span:nth-child(3) { background: #047857; }
+.steps li { border-top: 4px solid var(--s); }
+.steps li:nth-child(1) { --s: #C2410C; }
+.steps li:nth-child(2) { --s: #1D4ED8; }
+.steps li:nth-child(3) { --s: #047857; }
+.steps li .step-num { color: var(--s); }
+
+/* Content rises in as it scrolls into view. chat.js adds "rv", so without JavaScript it simply shows;
+   the reduced-motion rule at the top removes the movement. */
+.rv { opacity: 0; translate: 0 28px; transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 250ms ease, box-shadow 250ms ease; }
+.rv.in { opacity: 1; translate: 0 0; }

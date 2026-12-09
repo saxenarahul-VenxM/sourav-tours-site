@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
   <div class="sky-bg" aria-hidden="true"></div>
@@ -44,74 +45,65 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top">
-      <!-- Sky with cloud streaks that scroll sideways forever. One tile is 1440 wide and every
-           streak ends at the same height and angle it starts with, so two tiles side by side join
-           without a seam; the CSS slides the pair left by one tile and repeats. -->
-      <div class="hero-bg" aria-hidden="true">
-        <svg class="streaks" viewBox="0 0 2880 900" preserveAspectRatio="none">
-          <defs>
-            <g id="streak-tile" fill="none" stroke="#fff" stroke-linecap="butt">
-              <path d="M0 140C360 60 1080 220 1440 140" stroke-width="34" opacity=".14"/>
-              <path d="M0 300C480 160 960 440 1440 300" stroke-width="80" opacity=".12"/>
-              <path d="M0 470C360 380 1080 560 1440 470" stroke-width="46" opacity=".16"/>
-              <path d="M0 620C480 540 960 700 1440 620" stroke-width="110" opacity=".14"/>
-            </g>
-          </defs>
-          <use href="#streak-tile"/>
-          <use href="#streak-tile" x="1440"/>
-        </svg>
-      </div>
-
       <div class="wrap hero-inner">
         <h1>All of India,<br><em>from Delhi.</em></h1>
         <p class="lead">Chauffeur-driven local rentals, airport and railway transfers, outstation travel,
           and corporate or event transport. Trips are customised to your requirements.</p>
         <div class="cta-row">
-          <button class="pill pill-light" type="button" data-open-chat>Plan my trip</button>
+          <button class="pill pill-accent" type="button" data-open-chat>Plan my trip</button>
           <a class="pill pill-light" href="https://wa.me/919958155377?text=Hello%20Sourav%20Tours%20%26%20Travels%2C%20I%20want%20to%20enquire%20about%20a%20trip." target="_blank" rel="noopener">
             WhatsApp us <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
           </a>
         </div>
+        <ul class="trust" aria-label="Why travel with us">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Chauffeur-driven</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>All India permits</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12M6 9h12M6 4c6 0 6 10 0 10l8 6"/></svg>Rates from ₹16/km</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Full token refund</li>
+        </ul>
       </div>
 
-      <!-- India Gate (Delhi) among trees. It fills the space left under the buttons. -->
-      <div class="hero-stage" aria-hidden="true">
-        <svg class="trees" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">
-          <g fill="#9BDDB0">
-            <circle cx="40" cy="170" r="100"/><circle cx="190" cy="150" r="110"/><circle cx="340" cy="185" r="95"/><circle cx="480" cy="215" r="75"/><circle cx="590" cy="240" r="55"/>
-            <circle cx="1560" cy="170" r="100"/><circle cx="1410" cy="150" r="110"/><circle cx="1260" cy="185" r="95"/><circle cx="1120" cy="215" r="75"/><circle cx="1010" cy="240" r="55"/>
+      <!-- Globe: the earth turns to India and the vehicles drive out from Delhi (globe.js).
+           Hidden until the map has loaded, so without JavaScript the hero is just the text. -->
+      <div class="globe-stage" id="globe-stage" hidden>
+        <svg id="globe" viewBox="0 0 800 800" role="img" aria-label="Globe turning to India, with our vehicles driving out from Delhi">
+          <defs>
+            <radialGradient id="globe-ocean-fill" cx="38%" cy="30%" r="75%">
+              <stop offset="0" stop-color="#2563EB"/><stop offset=".6" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0B1B3F"/>
+            </radialGradient>
+            <radialGradient id="globe-shade-fill" cx="38%" cy="30%" r="72%">
+              <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#020617" stop-opacity=".55"/>
+            </radialGradient>
+            <linearGradient id="globe-india-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF4E5"/><stop offset=".55" stop-color="#FED7AA"/><stop offset="1" stop-color="#FDBA74"/>
+            </linearGradient>
+            <filter id="globe-glow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FDBA74" flood-opacity=".6"/></filter>
+            <filter id="globe-blur"><feGaussianBlur stdDeviation="8"/></filter>
+          </defs>
+          <g id="globe-stars" class="stars"></g>
+          <path class="atmo" id="globe-atmo"/>
+          <path class="ocean" id="globe-ocean"/>
+          <path class="graticule" id="globe-grat"/>
+          <g id="globe-lands"></g>
+          <path class="india" id="globe-india"/>
+          <path class="shade" id="globe-shade"/>
+          <g id="globe-routes"></g>
+          <g id="globe-delhi">
+            <circle class="delhi-ring" r="10"/><circle class="delhi-dot" r="7"/>
+            <text class="delhi-label" dx="13" dy="-9">Delhi</text>
           </g>
-          <g fill="#5DB37E">
-            <circle cx="0" cy="235" r="85"/><circle cx="135" cy="225" r="90"/><circle cx="280" cy="245" r="80"/><circle cx="420" cy="258" r="62"/><circle cx="530" cy="268" r="45"/>
-            <circle cx="1600" cy="235" r="85"/><circle cx="1465" cy="225" r="90"/><circle cx="1320" cy="245" r="80"/><circle cx="1180" cy="258" r="62"/><circle cx="1070" cy="268" r="45"/>
-          </g>
+          <g id="globe-cars"></g>
         </svg>
-        <svg class="gate" viewBox="620 40 360 360" preserveAspectRatio="xMidYMax meet">
-          <g stroke="#8A6A3F" stroke-width="2.5" stroke-linejoin="round">
-            <rect x="640" y="374" width="320" height="26" fill="#E3C99C"/>
-            <rect x="655" y="362" width="290" height="12" fill="#EBD5AE"/>
-            <rect x="665" y="170" width="270" height="192" fill="#F7EBD3"/>
-            <rect x="665" y="170" width="28" height="192" fill="#EAD3A8"/>
-            <rect x="907" y="170" width="28" height="192" fill="#EAD3A8"/>
-            <path d="M735 362V255a65 65 0 0 1 130 0v107" fill="#EAD3A8"/>
-            <path d="M748 362V258a52 52 0 0 1 104 0v104Z" fill="#3F6FD1"/>
-            <rect x="794" y="191" width="12" height="15" fill="#EAD3A8"/>
-            <rect x="706" y="226" width="20" height="82" rx="10" fill="#EAD3A8"/>
-            <rect x="874" y="226" width="20" height="82" rx="10" fill="#EAD3A8"/>
-            <path d="M693 318h42M865 318h42M693 214h42M865 214h42" fill="none" stroke-width="2"/>
-            <rect x="660" y="172" width="280" height="20" fill="#FBF3E2"/>
-            <rect x="648" y="155" width="304" height="17" fill="#EBD5AE"/>
-            <rect x="690" y="114" width="220" height="41" fill="#F7EBD3"/>
-            <rect x="714" y="94" width="172" height="20" fill="#EBD5AE"/>
-            <rect x="738" y="78" width="124" height="16" fill="#F7EBD3"/>
-            <path d="M760 78q40-34 80 0Z" fill="#EBD5AE"/>
-          </g>
-          <text x="800" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="700" letter-spacing="7" fill="#8A6A3F">INDIA</text>
-        </svg>
+        <div class="globe-tip" id="globe-tip" hidden></div>
+        <div class="globe-zoom" role="group" aria-label="Globe zoom">
+          <button type="button" id="globe-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="globe-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="globe-home" aria-label="Back to India">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </button>
+        </div>
+        <p class="globe-hint">Drag to spin · pinch to zoom · tap a car to book it · tap India to send a car</p>
       </div>
-
-      <!-- Green ground under the trees; the enquiry bar overlaps its lower part -->
-      <div class="hero-band" aria-hidden="true"></div>
     </section>
 
     <!-- Enquiry bar: opens the chat with the booking form pre-filled -->
@@ -157,9 +149,9 @@
           pickup and drop locations, and vehicle selection are organised according to your requirements.</p>
         <div class="cards">
           <article class="card"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Local rentals</h3><p>Chauffeur-driven vehicles for local travel.</p></article>
-          <article class="card"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2l-1.6 1.6L10 11l-3 3H4l-1 1 3 2 2 3 1-1v-3l3-3 3.2 6.8z"/></svg></span><h3>Airport and railway transfers</h3><p>Transfers to and from the airport or railway station.</p></article>
-          <article class="card"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20 9 4h6l6 16M12 6v2M12 11v2M12 16v2"/></svg></span><h3>Outstation journeys</h3><p>Travel across India, planned around your route and dates.</p></article>
-          <article class="card"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3>Corporate or event transport</h3><p>Vehicles for company travel and events.</p></article>
+          <article class="card c-green"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2l-1.6 1.6L10 11l-3 3H4l-1 1 3 2 2 3 1-1v-3l3-3 3.2 6.8z"/></svg></span><h3>Airport and railway transfers</h3><p>Transfers to and from the airport or railway station.</p></article>
+          <article class="card c-orange"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20 9 4h6l6 16M12 6v2M12 11v2M12 16v2"/></svg></span><h3>Outstation journeys</h3><p>Travel across India, planned around your route and dates.</p></article>
+          <article class="card c-violet"><span class="card-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><h3>Corporate or event transport</h3><p>Vehicles for company travel and events.</p></article>
         </div>
       </div>
     </section>
@@ -213,7 +205,20 @@
     <section id="fares" class="section section-soft">
       <div class="wrap">
         <p class="eyebrow">Transparent pricing</p>
-        <h2>Vehicles and <em>kilometre fares</em></h2>
+        <h2>How your <em>fare works</em></h2>
+        <!-- Fare estimate: chat.js reads the rates from the table below (one source) and unhides it -->
+        <form class="estimator" id="estimator" aria-label="Fare estimate" hidden>
+          <div class="est-fields">
+            <label>Vehicle<select name="vehicle"></select></label>
+            <label>Agreed round-trip km<input name="km" type="number" min="1" max="20000" step="1" value="600" inputmode="numeric"></label>
+          </div>
+          <div class="est-result">
+            <span class="est-label">Estimated base fare</span>
+            <output name="total" aria-live="polite">–</output>
+            <small>Plus tolls, parking, state taxes, driver allowance and applicable GST.</small>
+          </div>
+          <button class="pill pill-primary" type="button" data-open-chat>Get the exact quote</button>
+        </form>
         <div class="table-wrap">
           <table>
             <caption>Rates per kilometre. Passengers exclude the driver.</caption>
@@ -232,8 +237,29 @@
           </table>
         </div>
 
-        <div class="two-col">
-          <div class="panel">
+        <p class="fares-lead">Fare = agreed round-trip km × your vehicle’s rate per km. Tolls, parking, driver allowance and GST are added separately. <a href="#fare-details">See all charges</a></p>
+        <p class="fares-cta"><button class="pill pill-primary" type="button" data-open-chat>Get the exact quote in chat</button></p>
+      </div>
+    </section>
+
+    <!-- Booking and payment -->
+    <section id="booking" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Booking and payment</p>
+        <h2>Three simple <em>payments</em></h2>
+        <div class="paybar" aria-hidden="true">
+          <span style="flex:20">20%</span><span style="flex:20">20%</span><span style="flex:60">60%</span>
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">20%</span><h3>Token to confirm</h3><p>Pay 20% of the total booking amount as token money. Your booking is confirmed once we receive this payment.</p></li>
+          <li><span class="step-num">20%</span><h3>After pickup</h3><p>A further 20% is paid after pickup.</p></li>
+          <li><span class="step-num">60%</span><h3>After the trip</h3><p>The remaining 60% is paid after the trip is completed, together with any outstanding additional charges.</p></li>
+        </ol>
+        <div class="pay-notes"><p class="pay-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cancel before the trip starts and your token is fully refundable, even less than two days before.</p><p class="pay-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>We accept UPI, bank transfers, cash and cards.</p></div>
+        <details class="panel fare-details" id="fare-details">
+          <summary>Full fare details and extra charges</summary>
+          <div class="two-col">
+          <div>
             <h3>How your fare is calculated</h3>
             <p>Base fare = agreed round-trip kilometres × the selected vehicle’s standard rate.
               There is no minimum daily kilometre requirement. Kilometres beyond the agreed distance are
@@ -241,7 +267,7 @@
             <p class="example"><strong>Example:</strong> An Innova booked for 600 km that travels 650 km costs
               (600 × ₹22) + (50 × ₹23) = <strong>₹14,350</strong>, plus applicable additional charges.</p>
           </div>
-          <div class="panel">
+          <div>
             <h3>Charged separately</h3>
             <ul class="plain">
               <li>Tolls and parking, according to the journey</li>
@@ -253,30 +279,7 @@
             </ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Booking and payment -->
-    <section id="booking" class="section">
-      <div class="wrap">
-        <p class="eyebrow">Booking and payment</p>
-        <h2>Three simple <em>payments</em></h2>
-        <ol class="steps">
-          <li><span class="step-num">20%</span><h3>Token to confirm</h3><p>Pay 20% of the total booking amount as token money. Your booking is confirmed once we receive this payment.</p></li>
-          <li><span class="step-num">20%</span><h3>After pickup</h3><p>A further 20% is paid after pickup.</p></li>
-          <li><span class="step-num">60%</span><h3>After the trip</h3><p>The remaining 60% is paid after the trip is completed, together with any outstanding additional charges.</p></li>
-        </ol>
-        <div class="two-col">
-          <div class="panel">
-            <h3>Payment methods</h3>
-            <p>We accept UPI, bank transfers, cash and cards.</p>
-          </div>
-          <div class="panel">
-            <h3>Cancellation and refund</h3>
-            <p>If you cancel before the trip starts, your token payment is fully refundable, including when
-              cancellation is less than two days before the trip.</p>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -308,8 +311,8 @@
       <p class="footer-row">
         <span>© Sourav Tours &amp; Travels · New Delhi</span>
         <span class="footer-links">
-          <!-- CC BY-SA photos need a visible credit; it lives on credits.html, linked here -->
-          <a href="credits.html">Photo credits</a>
+          <!-- CC BY-SA photos and the globe map need a visible credit; it lives on credits.html, linked here -->
+          <a href="credits.html">Credits</a>
           <!-- chat.js points this at CHAT_BASE + "staff"; the dashboard asks for the passcode -->
           <a class="pill pill-white staff-btn" href="https://sourav-tours.streamlit.app/staff" data-staff-link>
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -335,6 +338,11 @@
     <iframe title="Chatbot"></iframe>
   </div>
 
-  <script src="chat.js?v=21"></script>
+  <script src="chat.js?v=23"></script>
+  <!-- d3-geo draws the globe (ISC licence); pinned versions with integrity hashes -->
+  <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" integrity="sha256-gKpw0M0X2r3fbQVklOoXkmpFpp2ot4UCIKrOMxutZx0=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" integrity="sha256-I+V08ejUcW1iK85FNWo3m2aidxYrFF9fFH5Mja77c9I=" crossorigin="anonymous"></script>
+  <script src="globe.js?v=1"></script>
+  <script src="site.js?v=1"></script>
 </body>
 </html>

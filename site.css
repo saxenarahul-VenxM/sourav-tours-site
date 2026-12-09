@@ -1,0 +1,133 @@
+/* Site theme: navy sky down the page, vehicle colours, scroll-driven vehicles and payments.
+   Loaded after style.css. */
+
+/* the space-blue of the hero carries on down the page; no streaks, content stays in white cards */
+.sky-bg { background: linear-gradient(180deg, #0A1638 0%, #0F2152 35%, #17307A 70%, #1E3A8A 100%); }
+.sky-bg::before { display: none; }
+.section-soft { background: rgba(255, 255, 255, 0.03); }
+
+/* one colour per vehicle, everywhere */
+.vdot { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--v); margin-right: 0.5em; vertical-align: 0.05em;
+        box-shadow: 0 0 0 2px rgba(11, 27, 63, 0.18); }
+.vcard .vinfo strong .vdot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8); }
+.vcard { border-bottom: 5px solid var(--v, transparent); }
+.est-swatch { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; color: var(--muted); margin-top: 0.35rem; }
+
+/* service icons drawn as small routes from Delhi */
+.card-icon svg.route-icon { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.route-icon .dash { stroke-dasharray: 2.5 2.5; }
+.route-icon .dot { fill: currentColor; stroke: none; }
+
+/* payments as three stops on one trip */
+.trip { position: relative; display: grid; grid-template-columns: 20fr 20fr 60fr; margin-top: 2rem; padding: 0 12px; }
+.trip::before { content: ""; position: absolute; left: 12px; right: 12px; top: 22px; border-top: 4px dashed rgba(255, 255, 255, 0.55); }
+.trip .leg { position: relative; padding-top: 44px; color: #fff; font-size: 0.8125rem; }
+.trip .leg::before { content: ""; position: absolute; left: -9px; top: 13px; width: 18px; height: 18px; border-radius: 50%; background: var(--s); border: 3px solid #fff; }
+.trip .leg strong { display: block; font-size: 1.25rem; font-family: var(--display); color: #fff; }
+.trip .end-flag { position: absolute; right: 2px; top: 6px; width: 24px; height: 30px; }
+.trip .leg:nth-child(1) { --s: #C2410C; } .trip .leg:nth-child(2) { --s: #1D4ED8; } .trip .leg:nth-child(3) { --s: #047857; }
+.trip-car { position: absolute; top: 12px; left: 2%; width: 34px; height: 22px; transition: left 0.15s linear; }
+.steps li { position: relative; }
+/* Hidden until the car reaches that stop, then it drops down from the road */
+.steps li.rv { transition: opacity 0.9s ease, translate 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 250ms ease, box-shadow 250ms ease; }
+.steps li.rv:not(.got) { opacity: 0; translate: 0 -40px; }
+.steps li::after { content: ""; position: absolute; top: 50%; right: -1.25rem; width: 1.25rem; border-top: 3px dashed rgba(255, 255, 255, 0.6); }
+.steps li:last-child::after { display: none; }
+@media (max-width: 760px) { .steps li::after { display: none; } }
+
+/* footer is the night sky again, with the curve of the earth along its top */
+.footer { position: relative; overflow: hidden; background: #050B1F; border-top: 0; padding-top: 7rem; }
+.footer-arc { position: absolute; left: 50%; top: 0; width: max(1400px, 140vw); height: 110px; transform: translateX(-50%); pointer-events: none; }
+.footer-stars { position: absolute; inset: 0; pointer-events: none; opacity: 0.7; }
+
+/* the chat button carries the Delhi pin and its ripple */
+.chat-fab .pin { position: relative; display: grid; place-items: center; width: 22px; height: 22px; }
+.chat-fab .pin b { width: 12px; height: 12px; border-radius: 50%; background: #C2410C; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px #C2410C; }
+.chat-fab .pin::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #C2410C; animation: fab-ripple 1.6s ease-out infinite; }
+@keyframes fab-ripple { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1.8); opacity: 0; } }
+
+/* the vehicle list as one full-screen photo that changes car as you scroll (replaces the sideways carousel) */
+#vehicles .carousel { display: none; }
+@media (min-width: 961px) {
+  #vehicles .highlights-grid { grid-template-columns: minmax(0, 1fr); }
+  #vehicles .side { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  /* Big car name sits bottom-right on the photo; the rest of the text stays on the left */
+  .carscroll .cs-text { position: static; }
+  .cs-text > :not(.cs-name) { position: relative; z-index: 1; }
+  .carscroll .cs-name { position: absolute; z-index: 1; right: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)); bottom: 6rem;
+                        margin: 0; max-width: 55vw; text-align: right; }
+  .carscroll .cs-stage::after { background: linear-gradient(90deg, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.6) 32%, rgba(2, 6, 23, 0) 62%),
+                                linear-gradient(0deg, rgba(2, 6, 23, 0.75) 0%, rgba(2, 6, 23, 0) 40%); }
+}
+.carscroll { position: relative; --v: #F97316; }
+.cs-stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 30rem); align-items: center;
+            padding: 72px max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)) 0; color: #fff; overflow: hidden; }
+/* The photo fills the whole screen; a dark fade on the left keeps the text readable */
+.cs-stage { position: absolute; inset: 0; z-index: 0; background: #0A1638; }
+.cs-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                   background: linear-gradient(90deg, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.6) 32%, rgba(2, 6, 23, 0) 62%),
+                               linear-gradient(0deg, rgba(2, 6, 23, 0.6) 0%, rgba(2, 6, 23, 0) 25%); }
+.cs-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+                opacity: 0; translate: 6% 0; scale: 1.06; transition: opacity 0.5s, translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.8s; }
+.cs-stage > .past { translate: -6% 0; }
+.cs-stage > .on { opacity: 1; translate: 0 0; scale: 1; }
+.cs-text { position: relative; z-index: 1; }
+.cs-text .eyebrow { color: #93C5FD; }
+.cs-count { font-variant-numeric: tabular-nums; color: #FDBA74; }
+.cs-name { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.02; margin: 0.25rem 0 1rem; color: #fff; text-shadow: 0 2px 24px rgba(2, 6, 23, 0.5); }
+.cs-facts { display: flex; gap: 0.5rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.cs-facts li { padding: 0.45rem 0.9rem; border-radius: 999px; background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); font-weight: 600; backdrop-filter: blur(6px); }
+.cs-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.cs-actions .link-arrow { color: #fff; }
+.cs-list { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 0.15rem; }
+.cs-list button { background: none; border: 0; color: #CBD5E1; font: 600 0.9375rem Inter, sans-serif; padding: 0.3rem 0 0.3rem 0.75rem; min-height: 32px;
+                  cursor: pointer; border-left: 2px solid rgba(255, 255, 255, 0.15); transition: color 0.25s, border-color 0.25s; }
+.cs-list button:hover { color: #fff; }
+.cs-list button[aria-current="true"] { color: #fff; border-left-color: #F97316; }
+.cs-note { margin: 1rem 0 0; font-size: 0.8125rem; color: #CBD5E1; }
+.cs-bar { position: absolute; z-index: 1; left: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)); right: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem)); bottom: 1.25rem;
+          height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
+.cs-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--v); }
+@media (max-width: 960px) {
+  /* Phone: photo on the whole screen, text at the bottom over a dark fade */
+  .cs-stick { grid-template-columns: minmax(0, 1fr); align-content: end; padding-bottom: 4.5rem; }
+  .cs-stage::after { background: linear-gradient(0deg, rgba(2, 6, 23, 0.92) 0%, rgba(2, 6, 23, 0.6) 45%, rgba(2, 6, 23, 0) 70%); }
+  .cs-list { display: none; }
+  .cs-name { margin-bottom: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-stage > * { translate: 0 0; scale: 1; transition: opacity 0.2s; } }
+
+
+/* the hero globe itself carries on behind "What we do"; the shared box cuts it off after services */
+.globe-zone { position: relative; overflow: hidden; }
+.globe-zone .hero { overflow: visible; }
+.globe-zone .enquiry-wrap, .globe-zone #services .wrap { position: relative; z-index: 2; }
+
+/* Fares cut down: per-car rates already show in the car section, the bot quotes exact fares */
+/* shortcut: table and estimator stay in the page, hidden, because chat.js still reads them; delete both with that code on the real site */
+#fares .estimator, #fares .table-wrap { display: none !important; }
+.fares-cta { margin: 1.75rem 0 0; text-align: center; }
+.fares-lead { max-width: 46rem; margin: 0.5rem 0 0; font-size: 1.0625rem; color: #CBD5E1; }
+.fares-lead a { color: #FDBA74; font-weight: 600; }
+.fares-cta { text-align: left; }
+/* Full fare details now sit closed at the end of Booking */
+.fare-details { margin-top: 1.25rem; }
+.fare-details summary { cursor: pointer; font-weight: 700; color: var(--ink, #0B1B3F); min-height: 44px; display: flex; align-items: center; }
+.fare-details .two-col { margin-top: 0.75rem; }
+/* Cancellation as one small line at the top of Booking */
+.pay-notes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.pay-note { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0.3rem 0.75rem; border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(110, 231, 183, 0.4); color: #D1FAE5; font-size: 0.75rem; font-weight: 600; }
+.pay-note svg { width: 13px; height: 13px; flex: none; fill: none; stroke: #6EE7B7; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* Booking intro pinned while the car drives: about 55svh of scrolling per payment card */
+.pay-scroll { height: calc(100svh + 165svh); }
+.pay-stick { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 72px 0 1.5rem; }
+.pay-stick h2 { margin-bottom: 0.75rem; }
+@media (max-width: 760px) {
+  /* Phone: the three cards share one spot; only the latest one shows */
+  .pay-stick .steps { grid-template-columns: minmax(0, 1fr); }
+  .pay-stick .steps li { grid-area: 1 / 1; }
+  .pay-stick .steps li.rv.got:not(.cur) { opacity: 0; translate: 0 40px; }
+}
+.pay-notes { transition: opacity 0.6s ease, translate 0.6s ease; }
+.pay-notes:not(.got) { opacity: 0; translate: 0 12px; }

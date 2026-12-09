@@ -152,3 +152,40 @@ function showLoopState() {
 }
 loopBtn.addEventListener("click", () => { playing = !playing; showLoopState(); });
 showLoopState();
+
+// Fare estimate: base fare = agreed km x the vehicle's standard rate, read from the fares table
+// so the page keeps one copy of every rate. Extras (tolls, GST ...) are named, not guessed.
+const estimator = document.getElementById("estimator");
+const rateRows = [...document.querySelectorAll("tr[data-vehicle]")];
+for (const row of rateRows) {
+  const rate = parseInt(row.cells[2].textContent.replace(/\D/g, ""), 10);
+  estimator.vehicle.add(new Option(`${row.dataset.vehicle} (₹${rate}/km)`, rate));
+}
+function showEstimate() {
+  const km = Number(estimator.km.value);
+  const ok = Number.isInteger(km) && km >= 1 && km <= 20000;
+  estimator.total.value = ok
+    ? "₹" + (km * Number(estimator.vehicle.value)).toLocaleString("en-IN")
+    : "Enter 1 to 20,000 km";
+}
+estimator.addEventListener("input", showEstimate);
+showEstimate();
+estimator.hidden = false;
+
+// Cards, panels and the table rise in as they scroll into view.
+if ("IntersectionObserver" in window) {
+  const revealer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealer.unobserve(entry.target);
+        setTimeout(() => { entry.target.style.transitionDelay = ""; }, 1000); // so hover lifts start at once
+      }
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".card, .panel, .steps li, .table-wrap, .estimator, .paybar, .promo, .stats").forEach((el, i) => {
+    el.classList.add("rv");
+    el.style.transitionDelay = (i % 4) * 90 + "ms";
+    revealer.observe(el);
+  });
+}
