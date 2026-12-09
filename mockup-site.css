@@ -179,3 +179,8 @@
 }
 .pay-notes { transition: opacity 0.6s ease, translate 0.6s ease; }
 .pay-notes:not(.got) { opacity: 0; translate: 0 12px; }
+
+/* "Pay just 20%" strip: same near-black as the space behind the globe */
+#vehicles.highlights { background: #050B1F; }
+/* Fares: same near-black, fading at the bottom into the booking section below */
+#fares.section-soft { background: linear-gradient(180deg, #050B1F 0%, #050B1F 55%, rgba(5, 11, 31, 0) 100%); }
