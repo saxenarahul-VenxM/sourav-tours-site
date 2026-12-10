@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
-  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
   <div class="sky-bg" aria-hidden="true"></div>
@@ -106,13 +106,23 @@
       </div>
     </section>
 
-    <!-- Enquiry bar: opens the chat with the booking form pre-filled -->
+    <!-- Enquiry bar: shows an average fare from Delhi (distances.json x rates table), then books in the chat -->
     <div class="wrap enquiry-wrap">
       <form class="enquiry" id="enquiry" aria-label="Quick trip enquiry">
         <label class="field">
+          <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span>
+          <span class="field-text"><span class="field-label">Where from?</span>
+            <input name="from" type="text" placeholder="Pickup area in Delhi" maxlength="100" autocomplete="off"></span>
+        </label>
+        <label class="field">
           <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="field-text"><span class="field-label">Where to?</span>
-            <input name="dest" type="text" placeholder="Destination or route" maxlength="100" autocomplete="off"></span>
+            <input name="dest" type="text" placeholder="Destination or route" maxlength="100" autocomplete="off" list="places"></span>
+        </label>
+        <label class="field">
+          <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span>
+          <span class="field-text"><span class="field-label">Trip</span>
+            <select name="trip"><option>One way</option><option>Round trip</option></select></span>
         </label>
         <label class="field">
           <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
@@ -137,7 +147,10 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span>Get a quote</span>
         </button>
+        <datalist id="places"></datalist>
       </form>
+      <!-- chat.js fills this after "Get a quote" -->
+      <div class="quote" id="quote" aria-live="polite" hidden></div>
     </div>
 
     <!-- Services -->
@@ -338,11 +351,11 @@
     <iframe title="Chatbot"></iframe>
   </div>
 
-  <script src="chat.js?v=23"></script>
+  <script src="chat.js?v=26"></script>
   <!-- d3-geo draws the globe (ISC licence); pinned versions with integrity hashes -->
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js" integrity="sha256-gKpw0M0X2r3fbQVklOoXkmpFpp2ot4UCIKrOMxutZx0=" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js" integrity="sha256-I+V08ejUcW1iK85FNWo3m2aidxYrFF9fFH5Mja77c9I=" crossorigin="anonymous"></script>
-  <script src="globe.js?v=1"></script>
-  <script src="site.js?v=1"></script>
+  <script src="globe.js?v=3"></script>
+  <script src="site.js?v=2"></script>
 </body>
 </html>

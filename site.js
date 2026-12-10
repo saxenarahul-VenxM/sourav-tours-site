@@ -146,12 +146,12 @@
   showCar();
 
 
-  // ---- the hero globe itself carries on behind "What we do" (one globe, not a copy) ----
-  // Hero, enquiry bar and services share one box, so the globe is cut off at the end of services
+  // ---- the hero globe itself carries on behind "What we do", vehicles and fares (one globe, not a copy) ----
+  // They share one box with one space background; the globe is cut off only at the end of fares
   const zone = document.createElement("div");
   zone.className = "globe-zone";
   hero.before(zone);
-  zone.append(hero, $(".enquiry-wrap"), $("#services"));
+  zone.append(hero, $(".enquiry-wrap"), $("#services"), $("#vehicles"), $("#fares"));
 
   // Fares: "See all charges" opens the full details at the end of Booking
   $(".fares-lead a").addEventListener("click", () => { $("#fare-details").open = true; });

@@ -98,10 +98,14 @@
 @media (prefers-reduced-motion: reduce) { .cs-stage > * { translate: 0 0; scale: 1; transition: opacity 0.2s; } }
 
 
-/* the hero globe itself carries on behind "What we do"; the shared box cuts it off after services */
-.globe-zone { position: relative; overflow: hidden; }
-.globe-zone .hero { overflow: visible; }
-.globe-zone .enquiry-wrap, .globe-zone #services .wrap { position: relative; z-index: 2; }
+/* the hero globe carries on behind services, vehicles and fares; the shared box cuts it off after fares.
+   One space background for the whole box (the hero's glow, then near-black fading into the sky at the end),
+   so no blue sky shows behind the globe. */
+.globe-zone { position: relative; overflow: hidden;
+  background: radial-gradient(1000px 800px at 70% min(60svh, 600px), #142C6B 0%, #0A1638 50%, rgba(5, 11, 31, 0) 100%),
+              linear-gradient(180deg, #050B1F calc(100% - 320px), rgba(5, 11, 31, 0) 100%); }
+.globe-zone .hero, .globe-zone .section { background: none; overflow: visible; }
+.globe-zone .enquiry-wrap, .globe-zone .section > .wrap { position: relative; z-index: 2; }
 
 /* Fares cut down: per-car rates already show in the car section, the bot quotes exact fares */
 /* shortcut: table and estimator stay in the page, hidden, because chat.js still reads them; delete both with that code on the real site */
@@ -132,7 +136,4 @@
 .pay-notes { transition: opacity 0.6s ease, translate 0.6s ease; }
 .pay-notes:not(.got) { opacity: 0; translate: 0 12px; }
 
-/* "Pay just 20%" strip: same near-black as the space behind the globe */
-#vehicles.highlights { background: #050B1F; }
-/* Fares: same near-black, fading at the bottom into the booking section below */
-#fares.section-soft { background: linear-gradient(180deg, #050B1F 0%, #050B1F 55%, rgba(5, 11, 31, 0) 100%); }
+/* "Pay just 20%" strip and fares sit in .globe-zone, on its space background */

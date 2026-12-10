@@ -41,17 +41,80 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !panel.hidden) closeChat();
 });
 
-// Enquiry bar -> booking form in the chat (app.py checks every value again).
+// Enquiry bar -> average fare from "Where from" to "Where to" under the bar, then "Book this trip"
+// opens the booking form in the chat (app.py checks every value again). Distances: distances.json
+// (road km from Delhi + coordinates; the chat bot reads the same file); rates: the fares table below.
 const enquiry = document.getElementById("enquiry");
+const quote = document.getElementById("quote");
 enquiry.date.min = new Date().toISOString().slice(0, 10);
+let distances = {};
+fetch("distances.json").then((r) => r.json()).then((d) => {
+  distances = d;
+  for (const place of Object.keys(d)) enquiry.querySelector("#places").append(new Option(place));
+}).catch(() => {}); // no distances: "Get a quote" simply opens the chat as before
+
+function placesIn(text) {
+  // Known places in the order they are written: "Jaipur to Agra" -> ["Jaipur", "Agra"]
+  const t = text.toLowerCase();
+  const found = [];
+  for (const p of Object.keys(distances).sort((a, b) => b.length - a.length)) {
+    const m = new RegExp("\\b" + p.toLowerCase() + "\\b").exec(t);
+    if (m && !found.some((f) => m.index >= f.i && m.index < f.end)) found.push({ p, i: m.index, end: m.index + p.length });
+  }
+  return found.sort((a, b) => a.i - b.i).map((f) => f.p);
+}
+
+function roadKm(a, b) {
+  if (a === "Delhi") return distances[b].km;
+  if (b === "Delhi") return distances[a].km;
+  // shortcut: straight line x 1.2 (the median road/straight ratio of the Delhi list); can be ~20% off
+  // in the hills. Upgrade: add real road km for popular pairs to distances.json.
+  const rad = Math.PI / 180, p = distances[a], q = distances[b];
+  const h = Math.sin((q.lat - p.lat) * rad / 2) ** 2
+    + Math.cos(p.lat * rad) * Math.cos(q.lat * rad) * Math.sin((q.lon - p.lon) * rad / 2) ** 2;
+  return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.2);
+}
+
+const rupees = (n) => "₹" + n.toLocaleString("en-IN");
+
+function showQuote(from, place, extra) {
+  const round = enquiry.trip.value === "Round trip";
+  const km = roadKm(from, place) * (round ? 2 : 1);
+  // An area we do not know ("Karol Bagh") is taken as a pickup point in Delhi
+  const start = from === "Delhi" && extra.from && !placesIn(extra.from).length ? `Delhi (${extra.from})` : from;
+  const pax = Number(enquiry.pax.value) || 0;
+  const all = [...document.querySelectorAll("tr[data-vehicle]")]
+    .map((row) => ({ name: row.dataset.vehicle,
+                     seats: Math.max(...row.cells[1].textContent.match(/\d+/g).map(Number)),
+                     rate: parseInt(row.cells[2].textContent.replace(/\D/g, ""), 10) }));
+  const fit = all.filter((v) => (extra.vehicle ? v.name === extra.vehicle : v.seats >= pax));
+  const rows = fit.length ? fit : all; // more people than any one vehicle seats: show every vehicle
+  const h = document.createElement("h3"); // textContent: "Where from" is typed by the visitor
+  h.textContent = `${start} → ${place}${round ? ` → ${from}` : ""}: `
+    + `${round ? "round trip" : "one way"}, about ${km.toLocaleString("en-IN")} km`;
+  quote.innerHTML = `<table><thead><tr><th scope="col">Vehicle</th><th scope="col">Average base fare</th></tr></thead>
+    <tbody>${rows.map((v) => `<tr><th scope="row">${v.name}</th><td>${rupees(km * v.rate)}</td></tr>`).join("")}</tbody></table>
+    <small>${round ? `Round trip = ${from} to ${place}, your tour there, and back to ${from} on your return day. ` : "One way = drop only. "}
+      Average base fare = approximate road distance × rate per km. Sightseeing km, tolls, parking,
+      state taxes, driver allowance and GST are extra. Our team confirms the final quote.</small>
+    <button class="pill pill-primary" type="button">Book this trip</button>`;
+  quote.prepend(h);
+  quote.querySelector("button").addEventListener("click", (e) => openChat(e.currentTarget, extra));
+  quote.hidden = false;
+}
+
 enquiry.addEventListener("submit", (e) => {
   e.preventDefault();
   const extra = { book: "1" };
-  for (const name of ["dest", "date", "pax", "vehicle"]) {
+  for (const name of ["from", "dest", "date", "pax", "vehicle"]) {
     const value = enquiry[name].value.trim();
     if (value) extra[name] = value;
   }
-  openChat(enquiry.querySelector("button"), extra);
+  const to = placesIn(extra.dest || "");
+  const place = to[to.length - 1]; // "Delhi to Manali" in Where to: the last place is the destination
+  const from = placesIn(extra.from || "")[0] || (to.length > 1 ? to[0] : "Delhi");
+  if (place && place !== from) showQuote(from, place, extra);
+  else openChat(enquiry.querySelector("button"), extra); // place not in our list: the team quotes in chat
 });
 
 const track = document.getElementById("track");

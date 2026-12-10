@@ -27,7 +27,7 @@
 
   // Views: lon/lat at the middle of the globe, radius, and where the globe's centre sits.
   // FOCUS puts the centre low and India above it, so India is big and fills the stage.
-  const FOCUS = { lon: 80, lat: -2, r: 1500, cx: 400, cy: 1010 };
+  const FOCUS = { lon: 80, lat: -2, r: 1500, cx: 480, cy: 1010 };  // cx > 400: a little right of the stage centre
   const START = { lon: -60, lat: 10, r: 300, cx: 400, cy: 400 }; // whole globe, Americas facing us
   const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
   const path = d3.geoPath(projection);

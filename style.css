@@ -145,12 +145,13 @@ main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible 
 /* Enquiry bar (pulled up across the bottom edge of the hero, like a search bar) */
 .enquiry-wrap { margin-top: -40px; }
 .enquiry {
-  position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: center;
-  gap: 0.25rem; background: #fff; border-radius: 999px; padding: 0.625rem 0.625rem 0.625rem 1rem; box-shadow: var(--shadow-lg);
+  position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center;
+  gap: 0.25rem; background: #fff; border-radius: 2.5rem; padding: 0.625rem 0.625rem 0.625rem 1rem; box-shadow: var(--shadow-lg);
   border: 1px solid var(--line); color: var(--text); text-align: left;
 }
 .field { display: flex; align-items: center; gap: 0.75rem; padding: 0.375rem 1rem; border-right: 1px solid var(--line); cursor: text; min-width: 0; }
-.field:nth-child(4) { border-right: 0; }
+.field:nth-child(3n) { border-right: 0; }
+.enquiry-go { grid-column: 4; grid-row: 1 / span 2; }  /* six fields in two rows, button beside both */
 .field-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); flex: none; }
 .field-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .field-label { color: var(--ink); font-weight: 600; font-size: 0.875rem; }
@@ -160,14 +161,23 @@ main :focus-visible, footer :focus-visible { outline-color: #fff; }  /* visible 
 .enquiry-go { display: inline-flex; align-items: center; gap: 0.5rem; height: 56px; min-width: 56px; padding: 0 1.25rem; border: 0; border-radius: 999px; background: var(--blue); color: #fff; font: 600 0.9375rem Inter, sans-serif; cursor: pointer; transition: background-color 200ms; }
 .enquiry-go:hover { background: var(--blue-dark); }
 
+/* Average fare under the enquiry bar */
+.quote { margin-top: 1rem; padding: 1.25rem 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); color: var(--text); text-align: left; }
+.quote[hidden] { display: none; }
+.quote h3 { margin: 0 0 0.75rem; color: var(--ink); font-size: 1.125rem; }
+.quote table { width: 100%; min-width: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.quote th, .quote td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; }
+.quote td { font-weight: 600; color: var(--blue); }
+.quote small { display: block; margin: 0.75rem 0 1rem; color: var(--muted); font-size: 0.8125rem; }
+
 @media (max-width: 960px) {
   .hero { padding-top: 5.75rem; }
   .hero .lead { font-size: 1rem; }
   .enquiry { grid-template-columns: 1fr 1fr; border-radius: var(--radius-lg); padding: 0.75rem; }
   .field { border-right: 0; }
-  .enquiry-go { grid-column: 1 / -1; justify-content: center; }
+  .enquiry-go { grid-column: 1 / -1; grid-row: auto; justify-content: center; }
 }
-@media (max-width: 560px) { .enquiry { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .enquiry { grid-template-columns: 1fr; } .quote { padding: 1rem; } .quote th, .quote td { padding: 0.5rem 0.25rem; } }
 
 /* ---------- Sky behind every section below the hero ----------
    A fixed, screen-sized layer: blue with white streaks, sliding left forever.
